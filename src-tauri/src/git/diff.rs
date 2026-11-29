@@ -346,8 +346,7 @@ fn trim_line(s: &str) -> String {
 pub fn language_for_path(path: &str) -> Option<String> {
     let name = Path::new(path)
         .file_name()
-        .map(|n| n.to_string_lossy().into_owned())
-        .unwrap_or_default();
+        .map_or_else(String::new, |n| n.to_string_lossy().into_owned());
 
     match name.as_str() {
         "Dockerfile" => return Some("dockerfile".to_string()),

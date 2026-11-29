@@ -393,8 +393,7 @@ pub fn load_open_repos(app: &AppHandle) -> Vec<String> {
         .get(LAST_REPO_KEY)
         .and_then(|v| v.as_str().map(str::to_string))
         .filter(|s| !s.is_empty())
-        .map(|s| vec![s])
-        .unwrap_or_default()
+        .map_or_else(Vec::new, |s| vec![s])
 }
 
 /// Serialize the open-repos set to a JSON string array. Pure (testable without a
@@ -616,8 +615,14 @@ mod tests {
 
     #[test]
     fn parse_open_repos_non_array_is_empty() {
-        assert!(parse_open_repos(&serde_json::json!("nope")).is_empty());
-        assert!(parse_open_repos(&serde_json::json!(null)).is_empty());
+        assert_eq!(
+            parse_open_repos(&serde_json::json!("nope")),
+            Vec::<String>::new()
+        );
+        assert_eq!(
+            parse_open_repos(&serde_json::json!(null)),
+            Vec::<String>::new()
+        );
     }
 
     // ---- argv parsing ----

@@ -602,7 +602,7 @@ not a real row
         let sample = build_watchdog_sample(&procs, 100);
         assert_eq!(sample.own_mb, 0);
         assert_eq!(sample.child_mb, 0);
-        assert!(sample.webkit_top.is_empty());
+        assert_eq!(sample.webkit_top, Vec::<(u32, u64)>::new());
         assert_eq!(sample.top_rss, vec![("helper".to_string(), 200, 15)]);
     }
 

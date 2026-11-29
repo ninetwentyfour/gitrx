@@ -148,8 +148,7 @@ fn handle_second_instance(app: &AppHandle, argv: &[String], cwd: &str) {
 /// - nothing to open leaves a plain no-repo `main` window.
 fn startup_restore(app: &AppHandle) {
     let cwd = std::env::current_dir()
-        .map(|p| p.to_string_lossy().into_owned())
-        .unwrap_or_default();
+        .map_or_else(|_| String::new(), |p| p.to_string_lossy().into_owned());
     let argv: Vec<String> = std::env::args().collect();
 
     // The first instance runs in the launch cwd, so our own cwd is correct here.

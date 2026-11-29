@@ -53,12 +53,18 @@ jobs:
         with:
           ref: ${{ inputs.tagName || github.ref }}
 
+      # Pinned via .bun-version (repo root) so releases match the local bun.
       - uses: oven-sh/setup-bun@v2
-
-      - name: Install Rust stable
-        uses: dtolnay/rust-toolchain@stable
         with:
-          targets: ${{ matrix.target }}
+          bun-version-file: .bun-version
+
+      # Version comes from rust-toolchain.toml (repo root), the same file rustup
+      # reads locally — never a floating `stable`.
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install
+
+      - name: Add build target
+        run: rustup target add ${{ matrix.target }}
 
       - uses: Swatinem/rust-cache@v2
         with:
